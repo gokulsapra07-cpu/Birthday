@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apurva's Birthday</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #080808;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.card {
+  width: 100%;
+  max-width: 460px;
+  min-height: 680px;
+  background: #0E0E0E;
+  position: relative;
+  overflow: hidden;
+  animation: enter 1s cubic-bezier(0.16,1,0.3,1) both;
+  margin: 20px;
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(60px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 2px,
+    rgba(255,255,255,0.012) 2px,
+    rgba(255,255,255,0.012) 4px
+  );
+  pointer-events: none;
+  z-index: 20;
+}
+
+.slash {
+  position: absolute;
+  top: -40px; right: -30px;
+  width: 220px; height: 420px;
+  background: linear-gradient(135deg, #FF2D55 0%, #C0003A 60%, transparent 100%);
+  transform: rotate(12deg);
+  transform-origin: top right;
+  opacity: 0.92;
+  z-index: 1;
+  animation: slashIn 0.9s 0.2s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes slashIn {
+  from { transform: rotate(12deg) translateX(100%); opacity: 0; }
+  to { transform: rotate(12deg) translateX(0); opacity: 0.92; }
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+  padding: 52px 48px 48px;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-label {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 200;
+  font-size: 9px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #FF2D55;
+  animation: fadeLeft 0.6s 0.5s both;
+}
+
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.date-huge {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 130px;
+  line-height: 0.88;
+  color: #F0F0F0;
+  letter-spacing: -2px;
+  margin-top: 12px;
+  animation: fadeLeft 0.6s 0.6s both;
+}
+
+.date-huge .day { display: block; }
+.date-huge .month {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #F0F0F0;
+  font-size: 72px;
+  letter-spacing: 4px;
+}
+
+.sarcastic-block {
+  margin-top: 28px;
+  border-left: 2px solid #FF2D55;
+  padding-left: 16px;
+  animation: fadeLeft 0.6s 0.75s both;
+}
+
+.sarcastic-main {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 19px;
+  color: #F0F0F0;
+  line-height: 1.4;
+}
+
+.sarcastic-main em {
+  font-style: normal;
+  color: #FF2D55;
+  font-weight: 700;
+}
+
+/* Cormorant for all the "small flavour" text */
+.sarcastic-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 15px;
+  color: #B8A898;
+  letter-spacing: 0.4px;
+  margin-top: 8px;
+}
+
+.name-line {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: fadeLeft 0.6s 0.85s both;
+}
+
+.name-dash {
+  width: 28px; height: 1px;
+  background: #FF2D55;
+  flex-shrink: 0;
+}
+
+.name-text {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #666;
+}
+
+.name-text strong {
+  color: #F0F0F0;
+  font-weight: 400;
+}
+
+.mid-rule {
+  margin: 32px 0;
+  height: 1px;
+  background: linear-gradient(90deg, #FF2D55, #333, transparent);
+  animation: fadeLeft 0.6s 0.9s both;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 16px;
+  animation: fadeUp 0.6s 1s both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.detail-label {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 200;
+  font-size: 7.5px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #FF2D55;
+  margin-bottom: 5px;
+}
+
+.detail-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  color: #E8E8E8;
+  line-height: 1.5;
+}
+
+/* Cormorant for "don't test me" */
+.dont-be-late {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 14px;
+  color: #B8A898;
+  letter-spacing: 0.3px;
+  display: block;
+  margin-top: 3px;
+}
+
+.detail-value.small {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 15px;
+  color: #D0C8BE;
+  letter-spacing: 0.4px;
+  line-height: 1.8;
+}
+
+.bottom-savage {
+  margin-top: 36px;
+  padding: 20px 22px;
+  border: 1px solid #222;
+  background: #121212;
+  position: relative;
+  animation: fadeUp 0.6s 1.1s both;
+}
+
+.bottom-savage::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 40px; height: 2px;
+  background: #FF2D55;
+}
+
+/* Cormorant for the savage flavour box */
+.savage-line-1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 17px;
+  color: #D0C8BE;
+  line-height: 1.75;
+}
+
+.savage-line-1 strong {
+  font-style: normal;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 3px;
+  color: #F5F0E8;
+}
+
+.rsvp-row {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: fadeUp 0.6s 1.2s both;
+}
+
+.rsvp-pill {
+  background: #FF2D55;
+  color: #fff;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 1px;
+  padding: 8px 20px;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+
+.year-stamp {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #2A2A2A;
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  opacity: 0.3;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px;
+}
+
+.bottom-strip {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #FF2D55, #C0003A, #FF2D55);
+  background-size: 200% 100%;
+  animation: moveGrad 3s linear infinite;
+}
+
+@keyframes moveGrad {
+  from { background-position: 0% 0%; }
+  to { background-position: 200% 0%; }
+}
+
+@media (max-width: 480px) {
+  .content { padding: 40px 32px 40px; }
+  .date-huge { font-size: 100px; }
+  .date-huge .month { font-size: 56px; }
+  .sarcastic-main { font-size: 17px; }
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="slash"></div>
+  <div class="grain"></div>
+  <div class="bottom-strip"></div>
+
+  <div class="content">
+    <div class="top-label">You've been summoned</div>
+
+    <div class="date-huge">
+      <span class="day">13</span>
+      <span class="month">MARCH</span>
+    </div>
+
+    <div class="sarcastic-block">
+      <div class="sarcastic-main">
+        Yes, another year.<br>
+        Try to <em>keep up.</em>
+      </div>
+      <div class="sarcastic-sub">A birthday. Not a funeral. Dress like it.</div>
+    </div>
+
+    <div class="name-line">
+      <div class="name-dash"></div>
+      <div class="name-text">Hosted by <strong>Apurva Chauhan</strong></div>
+    </div>
+
+    <div class="mid-rule"></div>
+
+    <div class="details">
+      <div class="detail-item">
+        <div class="detail-label">When</div>
+        <div class="detail-value">13 March<br>2026</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Doors open</div>
+        <div class="detail-value">
+          7:00 PM
+          <span class="dont-be-late">don't test me on this</span>
+        </div>
+      </div>
+      <div class="detail-item" style="grid-column: 1 / -1;">
+        <div class="detail-label">Where</div>
+        <div class="detail-value small">D-109, 4th Floor, South City 2<br>Sector 49, Gurugram</div>
+      </div>
+    </div>
+
+    <div class="bottom-savage">
+      <div class="savage-line-1">
+        Bring good energy. Bring better outfits.<br>
+        Leave your <strong>EXCUSES</strong> at home,<br>
+        nobody invited them.
+      </div>
+    </div>
+
+    <div class="rsvp-row">
+      <div class="rsvp-pill">Attendance mandatory. God said so.</div>
+      <div class="year-stamp">MMXXVI</div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
